@@ -1,19 +1,19 @@
 +++
 title = "Crowd belief compression in a live forecasting competition"
-description = "A solo entry in a World Cup 2026 forecasting competition: how each question was priced, and what 863 settled questions showed about the crowd's average."
+description = "A solo entry in a World Cup 2026 forecasting competition: the workflow that took each match's questions to data, models, a market check and a submitted probability."
 +++
 
 # Crowd belief compression in a live forecasting competition
 
-> When the crowd's average gave something less than a 30% chance, 25% on average, it happened 12% of the time.
+> For every match, about fifteen questions had to be matched to data, priced, checked against the market and submitted before kickoff.
 
 ## Abstract and introduction
 
 The Jump Probability Cup was a forecasting competition on SportsPredict that ran through the 2026 World Cup. Each match opened with about fifteen questions: who wins, whether both teams score, how many corners there are, whether a named player has a shot on target. Entrants gave a probability for each, and once the match was over the platform scored it against the rest of the field in Relative Brier Points (RBP).
 
-I entered alone. Every question was priced by hand-checked methods chosen by its type, using exchange prices where a market existed and my own models where none did. Through the semifinals that covered 90 matches and 993 questions, with positive points on 70.5% of them and about +3,905 RBP in total. I finished 41st of about 4,100 entrants.
+The work was running the whole chain for every match, from the questions to the submitted numbers, before kickoff. First the match's questions were pulled from the platform and each one was matched to the data it needed. Then that data was collected: team and player records from ESPN, event data from StatsBomb, international results back to 1872 and live prices from the Smarkets exchange. Python and R scripts turned it into probabilities, with Elo ratings and goal models for results and goals, and count models for corners, shots and cards. Each number was then set against the exchange price, to see how far it sat from what traders believed, and I decided what to submit, usually moving close to the price where the market was deep. After the match every result was recorded, and costly misses were traced to their cause. In the knockout rounds all of this fitted into about four hours a match.
 
-The finding is about the other entrants. Their average probability sat too close to 50%, most visibly on things that were unlikely to happen. The results tables, the core models and the paper are public.[^repo]
+I built this workflow with Claude Code, which I used for research, data discovery, market analysis and auditing, and used Python and R for the data processing, statistical modelling and backtesting. I entered alone. Through the semifinals the work covered 90 matches and 993 questions, with positive points on 70.5% of them and about +3,905 RBP in total, and I finished 41st of about 4,100 entrants. The results tables, the core models and the paper are public.[^repo]
 
 ## Data
 
@@ -59,7 +59,7 @@ For the models, each team carries an Elo rating built only from matches played b
 
 On top of the methods sat written rules, each traced to a result that went wrong. No forecast is ever 0% or 100%, after an early one at 100% lost. A count question never goes below 25%, after a Haiti offsides forecast near zero lost 42.56 points. Every number was written to a review file and read back before it was sent. That step was not enough: a transcription error, a missed deadline and a mapping slip together cost more than 140 points.
 
-## The crowd was too close to 50%
+## An observation about the crowd
 
 The platform shows the crowd's average once a question settles. On the 864 questions where I have both numbers, the crowd's average moved with mine, but less far:
 
