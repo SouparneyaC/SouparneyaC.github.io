@@ -172,20 +172,18 @@
   }
   content th { font-weight: 400; }
 
-  /* Portrait on the home page, a 4:5 rectangle taller than it is wide. In the left
-     margin on a wide screen; on a narrow one it sits at the top left of the text,
-     small, so it never pushes the writing down. */
+  /* Portrait on the home page: the whole photo, never cropped, so its height follows
+     its width. In the left margin on a wide screen; on a narrow one it sits at the top
+     left of the text, small, so it never pushes the writing down. */
   body.home main img[src$="portrait.jpg"] {
     float: left;
     width: 120px;
-    height: 150px;
-    object-fit: cover;
+    height: auto;
     margin: 4px 22px 12px 0;
   }
   @media (min-width: 1200px) {
     body.home main img[src$="portrait.jpg"] {
-      width: 200px;
-      height: 250px;
+      width: 210px;
       margin: 2px 0 24px -250px;
     }
   }
