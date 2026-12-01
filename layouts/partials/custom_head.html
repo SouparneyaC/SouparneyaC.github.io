@@ -172,6 +172,24 @@
   }
   content th { font-weight: 400; }
 
+  /* Portrait on the home page. In the right margin on a wide screen, the way the
+     entry pages place their margin notes; on a narrow one it sits at the top right
+     of the text, small, so it never pushes the writing down. */
+  body.home main img[src$="portrait.jpg"] {
+    float: right;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    margin: 4px 0 12px 22px;
+  }
+  @media (min-width: 1200px) {
+    body.home main img[src$="portrait.jpg"] {
+      width: 190px;
+      height: 190px;
+      margin: 2px -250px 24px 0;
+    }
+  }
+
   /* Plots are SVG and drawn at about 720px. On a wide screen they run a little wider than the text column so their labels stay
      legible; below 1000px they fall back to the theme's own 100%-width image rule. Only SVG images are affected. */
   @media (min-width: 1000px) {
